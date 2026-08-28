@@ -1,0 +1,490 @@
+SemiDonutChart - User Guide
+=============================
+
+Package
+-------
+semi_donut_chart
+
+Import
+------
+import 'package:semi_donut_chart/semi_donut_chart.dart';
+
+Basic Usage
+-----------
+SemiDonutChart(
+  color: const Color(0xFF7B5CE1),
+  percentages: const [35, 15, 20, 12, 13, 5],
+)
+
+Example With Most Options
+-------------------------
+SemiDonutChart(
+  color: const Color(0xFF7B5CE1),
+
+  percentages: const [
+    35,
+    15,
+    20,
+    12,
+    13,
+    5,
+  ],
+
+  names: const [
+    'ABC',
+    'NBC',
+    'CBS',
+    'CNN',
+    'AOL',
+    'MSN',
+  ],
+
+  // Entire widget size
+  width: 600,
+  height: 350,
+
+  // Semi donut drawing area height
+  chartHeight: 220,
+
+  // Inside spacing
+  padding: const EdgeInsets.all(20),
+
+  // Outside spacing
+  margin: const EdgeInsets.all(20),
+
+  // Background
+  showBackground: true,
+  backgroundColor: Colors.white,
+
+  // Border
+  border: Border.all(
+    color: Colors.grey,
+    width: 0.5,
+  ),
+
+  borderRadius: 20,
+
+  // Donut thickness
+  strokeWidth: 80,
+
+  // Four section corners
+  outerStartRadius: 10,
+  outerEndRadius: 20,
+  innerStartRadius: 20,
+  innerEndRadius: 10,
+
+  // Percentage text
+  showPercentage: true,
+  percentageFontSize: 14,
+  percentageFontColor: Colors.white,
+
+  // Font
+  fontFamily: 'Roboto',
+
+  // Legend position
+  legendPosition: LegendPosition.top,
+
+  // Animation
+  animationCurve: Curves.easeInOutCubic,
+  animationDuration: const Duration(seconds: 3),
+)
+
+Required Parameters
+-------------------
+1. color
+   Main color used to create the donut section shades.
+
+   Example:
+   color: const Color(0xFF7B5CE1),
+
+2. percentages
+   List of values used to build each donut section.
+
+   Example:
+   percentages: const [35, 15, 20, 12, 13, 5],
+
+Optional Parameters
+-------------------
+
+names
+-----
+Names shown in the legend.
+
+Example:
+names: const [
+  'ABC',
+  'NBC',
+  'CBS',
+  'CNN',
+  'AOL',
+  'MSN',
+],
+
+If names is null or empty, the legend is not shown.
+
+width
+-----
+Controls the entire widget width.
+
+Example:
+width: 600,
+
+height
+------
+Controls the entire widget height.
+
+Example:
+height: 350,
+
+chartHeight
+-----------
+Controls the height of the semi donut drawing area.
+
+Example:
+chartHeight: 220,
+
+padding
+-------
+Controls inside spacing.
+
+Example:
+padding: const EdgeInsets.all(20),
+
+Other examples:
+padding: EdgeInsets.zero,
+
+padding: const EdgeInsets.symmetric(
+  horizontal: 20,
+  vertical: 10,
+),
+
+padding: const EdgeInsets.only(
+  left: 20,
+  right: 10,
+  top: 5,
+  bottom: 20,
+),
+
+margin
+------
+Controls outside spacing.
+
+Example:
+margin: const EdgeInsets.all(20),
+
+To remove margin:
+margin: EdgeInsets.zero,
+
+showBackground
+--------------
+Shows or removes the entire widget background.
+
+Show:
+showBackground: true,
+
+Hide:
+showBackground: false,
+
+backgroundColor
+---------------
+Sets the background color.
+
+Example:
+backgroundColor: Colors.white,
+
+backgroundImage
+---------------
+Optional background image.
+
+Example:
+backgroundImage: const NetworkImage(
+  'https://example.com/image.jpg',
+),
+
+border
+------
+Sets the outer widget border.
+
+Example:
+border: Border.all(
+  color: Colors.grey,
+  width: 0.5,
+),
+
+borderRadius
+------------
+Sets the outer container corner radius.
+
+Example:
+borderRadius: 20,
+
+strokeWidth
+-----------
+Controls donut thickness.
+
+Example:
+strokeWidth: 80,
+
+Smaller value = thinner donut.
+Larger value = thicker donut.
+
+Four Donut Section Corner Options
+---------------------------------
+
+Each donut section has four independently controlled corners:
+
+1. outerStartRadius
+2. outerEndRadius
+3. innerStartRadius
+4. innerEndRadius
+
+Example:
+outerStartRadius: 10,
+outerEndRadius: 20,
+innerStartRadius: 20,
+innerEndRadius: 10,
+
+To make all corners sharp:
+outerStartRadius: 0,
+outerEndRadius: 0,
+innerStartRadius: 0,
+innerEndRadius: 0,
+
+To round all corners equally:
+outerStartRadius: 15,
+outerEndRadius: 15,
+innerStartRadius: 15,
+innerEndRadius: 15,
+
+To make only the outer end more rounded:
+outerStartRadius: 0,
+outerEndRadius: 30,
+innerStartRadius: 0,
+innerEndRadius: 0,
+
+showPercentage
+--------------
+Shows or hides percentage values inside the donut.
+
+Show:
+showPercentage: true,
+
+Hide:
+showPercentage: false,
+
+percentageFontSize
+------------------
+Controls percentage text size.
+
+Example:
+percentageFontSize: 14,
+
+percentageFontColor
+-------------------
+Controls percentage text color.
+
+Example:
+percentageFontColor: Colors.white,
+
+fontFamily
+----------
+Sets the font family used by percentage text and legend text.
+
+Example:
+fontFamily: 'Roboto',
+
+For custom fonts, add the font to your Flutter project pubspec.yaml first.
+
+legendPosition
+--------------
+Controls legend location.
+
+Available values:
+
+LegendPosition.top
+LegendPosition.bottom
+LegendPosition.left
+LegendPosition.right
+
+Example:
+legendPosition: LegendPosition.top,
+
+animationCurve
+--------------
+Controls how the animation moves.
+
+Common values:
+
+Curves.linear
+Curves.ease
+Curves.easeIn
+Curves.easeOut
+Curves.easeInOut
+
+Curves.easeInCubic
+Curves.easeOutCubic
+Curves.easeInOutCubic
+
+Curves.easeInQuad
+Curves.easeOutQuad
+Curves.easeInOutQuad
+
+Curves.easeInQuart
+Curves.easeOutQuart
+Curves.easeInOutQuart
+
+Curves.easeInQuint
+Curves.easeOutQuint
+Curves.easeInOutQuint
+
+Curves.easeInSine
+Curves.easeOutSine
+Curves.easeInOutSine
+
+Curves.easeInExpo
+Curves.easeOutExpo
+Curves.easeInOutExpo
+
+Curves.easeInCirc
+Curves.easeOutCirc
+Curves.easeInOutCirc
+
+Curves.easeInBack
+Curves.easeOutBack
+Curves.easeInOutBack
+
+Curves.bounceIn
+Curves.bounceOut
+Curves.bounceInOut
+
+Curves.elasticIn
+Curves.elasticOut
+Curves.elasticInOut
+
+Curves.fastOutSlowIn
+Curves.fastLinearToSlowEaseIn
+Curves.slowMiddle
+Curves.decelerate
+
+Recommended:
+animationCurve: Curves.easeInOutCubic,
+
+animationDuration
+-----------------
+Controls how long the donut animation takes.
+
+Example:
+animationDuration: const Duration(seconds: 3),
+
+Other examples:
+animationDuration: const Duration(milliseconds: 800),
+animationDuration: const Duration(seconds: 2),
+
+Using Random Radius
+-------------------
+Import:
+
+import 'dart:math';
+
+Function:
+
+int getRandomNumber() {
+  return Random().nextInt(50) + 1;
+}
+
+Use different random values:
+
+outerStartRadius: getRandomNumber().toDouble(),
+outerEndRadius: getRandomNumber().toDouble(),
+innerStartRadius: getRandomNumber().toDouble(),
+innerEndRadius: getRandomNumber().toDouble(),
+
+Use one equal random value for all four corners:
+
+final randomRadius = getRandomNumber().toDouble();
+
+SemiDonutChart(
+  ...
+  outerStartRadius: randomRadius,
+  outerEndRadius: randomRadius,
+  innerStartRadius: randomRadius,
+  innerEndRadius: randomRadius,
+)
+
+Generate Random Value Once Using initState
+------------------------------------------
+Use a StatefulWidget if you want to generate the random radius only once when the page loads.
+
+Example:
+
+class DemoPage extends StatefulWidget {
+  const DemoPage({super.key});
+
+  @override
+  State<DemoPage> createState() => _DemoPageState();
+}
+
+class _DemoPageState extends State<DemoPage> {
+  late double randomRadius;
+
+  @override
+  void initState() {
+    super.initState();
+
+    randomRadius =
+        (Random().nextInt(50) + 1).toDouble();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: SemiDonutChart(
+          color: const Color(0xFF7B5CE1),
+          percentages: const [35, 15, 20, 12, 13, 5],
+
+          outerStartRadius: randomRadius,
+          outerEndRadius: randomRadius,
+          innerStartRadius: randomRadius,
+          innerEndRadius: randomRadius,
+        ),
+      ),
+    );
+  }
+}
+
+GitHub Package Usage
+--------------------
+Add this to your Flutter project's pubspec.yaml:
+
+dependencies:
+  semi_donut_chart:
+    git:
+      url: https://github.com/naveen-akash-na/semi_donut_chart.git
+
+Then run:
+
+flutter pub get
+
+Import:
+
+import 'package:semi_donut_chart/semi_donut_chart.dart';
+
+Then use the widget normally:
+
+SemiDonutChart(
+  color: const Color(0xFF7B5CE1),
+  percentages: const [35, 15, 20, 12, 13, 5],
+)
+
+Notes
+-----
+- percentages can contain any positive numeric values.
+- The values do not need to total 100; the widget calculates each section proportionally.
+- names and percentages should normally have matching lengths.
+- showPercentage controls only the numbers drawn inside the donut.
+- showBackground controls the outer widget background.
+- borderRadius controls the outer container, not each donut section.
+- outerStartRadius, outerEndRadius, innerStartRadius and innerEndRadius control each donut section shape.
+- width and height control the whole widget.
+- chartHeight controls only the semi donut drawing area.
