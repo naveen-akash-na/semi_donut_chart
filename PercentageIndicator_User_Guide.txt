@@ -1,0 +1,361 @@
+Percentage Indicator - User Guide
+
+A customizable Flutter percentage indicator that supports:
+
+- Horizontal and vertical indicators
+- Multiple fill directions
+- Animated percentage filling
+- Filled and unfilled colors
+- Zebra / diagonal stripe patterns
+- Custom outer border
+- Custom border radius
+- Separate fill fixed-side radius
+- Separate moving fill-edge radius
+- Percentage text positions
+- Prefix text
+- Prefix background
+- Prefix border
+- Prefix width and height
+- Prefix padding
+- Prefix font customization
+- Percentage show/hide option
+
+INSTALLATION
+
+Add this package to your pubspec.yaml:
+
+dependencies:
+  percentage_indicator:
+    git:
+      url: https://github.com/naveen-akash-na/percentage_indicator.git
+
+Then run:
+
+flutter pub get
+
+IMPORT
+
+import 'package:percentage_indicator/percentage_indicator.dart';
+
+BASIC EXAMPLE
+
+PercentageIndicator(
+  percentage: 65,
+)
+
+VERTICAL INDICATOR
+
+PercentageIndicator(
+  percentage: 65,
+  direction: IndicatorDirection.vertical,
+  fillDirection: FillDirection.bottomToTop,
+  width: 35,
+  height: 350,
+)
+
+HORIZONTAL INDICATOR
+
+PercentageIndicator(
+  percentage: 65,
+  direction: IndicatorDirection.horizontal,
+  fillDirection: FillDirection.startToEnd,
+  width: 300,
+  height: 30,
+)
+
+INDICATOR DIRECTION
+
+direction: IndicatorDirection.horizontal,
+direction: IndicatorDirection.vertical,
+
+FILL DIRECTION
+
+FillDirection.startToEnd
+FillDirection.endToStart
+FillDirection.topToBottom
+FillDirection.bottomToTop
+
+INDICATOR SIZE
+
+width: 35,
+height: 350,
+
+PERCENTAGE VALUE
+
+percentage: 65,
+
+Recommended range: 0 - 100
+Values outside the range are automatically clamped.
+
+FILL COLOR
+
+fillColor: Color(0xFF8C64E8),
+
+TRACK COLOR
+
+trackColor: Color(0xFFF1EDFC),
+
+UNFILLED ZEBRA LINES
+
+showUnfilledStripes: true,
+stripeColor: Color(0xFF8C64E8),
+stripeOpacity: 0.20,
+stripeWidth: 2,
+stripeSpacing: 9,
+
+FILLED ZEBRA LINES
+
+showFilledStripes: false,
+filledStripeColor: Colors.white,
+filledStripeOpacity: 0.20,
+
+Example: zebra only in empty area:
+
+showUnfilledStripes: true,
+showFilledStripes: false,
+
+OUTER BORDER
+
+showBorder: true,
+borderColor: Color(0xFF8C64E8),
+borderWidth: 1,
+borderRadius: 28,
+
+FILL RADIUS
+
+fillBorderRadius: 28,
+fillEndRadius: 0,
+
+fillEndRadius: 0   = flat moving edge
+fillEndRadius: 8   = slightly rounded
+fillEndRadius: 28  = fully rounded
+
+PERCENTAGE TEXT
+
+showPercentage: true,
+showPercentage: false,
+
+Important: showPercentage: false hides only the percentage value and suffix. The prefix can remain visible.
+
+PERCENTAGE POSITION
+
+PercentagePosition.top
+PercentagePosition.bottom
+PercentagePosition.left
+PercentagePosition.right
+PercentagePosition.insideCenter
+
+PERCENTAGE TEXT STYLE
+
+percentageFontSize: 20,
+percentageColor: Color(0xFF7B5CE1),
+percentageFontWeight: FontWeight.bold,
+
+PERCENTAGE SUFFIX
+
+percentageSuffix: '%',
+percentageSuffix: '% 🔥',
+
+PERCENTAGE SPACING
+
+percentageSpacing: 12,
+
+PREFIX TEXT
+
+percentagePrefix: 'Mon',
+percentagePrefix: 'Progress',
+percentagePrefix: 'Day 1',
+
+HIDE PERCENTAGE BUT KEEP PREFIX
+
+percentagePrefix: 'Mon',
+showPercentage: false,
+
+Result: Mon
+
+PREFIX WIDTH AND HEIGHT
+
+prefixWidth: 70,
+prefixHeight: 35,
+
+Automatic size:
+
+prefixWidth: null,
+prefixHeight: null,
+
+PREFIX BACKGROUND
+
+showPrefixBackground: true,
+showPrefixBackground: false,
+prefixBackgroundColor: Colors.white,
+
+PREFIX BORDER
+
+showPrefixBorder: true,
+showPrefixBorder: false,
+prefixBorderColor: Color(0xFF8C64E8),
+prefixBorderWidth: 1,
+prefixBorderRadius: 10,
+
+PREFIX PADDING
+
+prefixPadding: EdgeInsets.symmetric(
+  horizontal: 10,
+  vertical: 5,
+),
+
+prefixPadding: EdgeInsets.only(
+  left: 15,
+  right: 10,
+  top: 5,
+  bottom: 5,
+),
+
+prefixPadding: EdgeInsets.zero,
+
+PREFIX TEXT STYLE
+
+prefixFontSize: 15,
+prefixColor: Color(0xFF7B5CE1),
+prefixFontWeight: FontWeight.bold,
+
+PREFIX AND PERCENTAGE GAP
+
+prefixSpacing: 8,
+
+ANIMATION DURATION
+
+animationDuration: Duration(seconds: 2),
+animationDuration: Duration(milliseconds: 500),
+animationDuration: Duration(seconds: 4),
+
+ANIMATION CURVE
+
+animationCurve: Curves.easeInOut,
+
+Other examples:
+Curves.linear
+Curves.ease
+Curves.easeIn
+Curves.easeOut
+Curves.easeInOut
+Curves.easeInOutCubic
+Curves.bounceOut
+Curves.elasticOut
+
+COMPLETE VERTICAL EXAMPLE
+
+PercentageIndicator(
+  percentage: 65,
+  direction: IndicatorDirection.vertical,
+  fillDirection: FillDirection.bottomToTop,
+  width: 35,
+  height: 350,
+  fillColor: Color(0xFF8C64E8),
+  trackColor: Color(0xFFF1EDFC),
+  showUnfilledStripes: true,
+  stripeColor: Color(0xFF8C64E8),
+  stripeOpacity: 0.20,
+  stripeWidth: 2,
+  stripeSpacing: 9,
+  showFilledStripes: false,
+  showBorder: true,
+  borderColor: Color(0xFF8C64E8),
+  borderWidth: 1,
+  borderRadius: 28,
+  fillBorderRadius: 28,
+  fillEndRadius: 0,
+  percentagePrefix: 'Mon',
+  prefixWidth: 70,
+  prefixHeight: 35,
+  showPrefixBackground: false,
+  showPrefixBorder: false,
+  prefixPadding: EdgeInsets.symmetric(
+    horizontal: 10,
+    vertical: 5,
+  ),
+  prefixFontSize: 15,
+  prefixColor: Color(0xFF7B5CE1),
+  prefixFontWeight: FontWeight.bold,
+  showPercentage: true,
+  percentagePosition: PercentagePosition.bottom,
+  percentageFontSize: 20,
+  percentageColor: Color(0xFF7B5CE1),
+  percentageFontWeight: FontWeight.bold,
+  percentageSuffix: '% 🔥',
+  percentageSpacing: 12,
+  animationDuration: Duration(seconds: 2),
+  animationCurve: Curves.easeInOutCubic,
+)
+
+PLAIN PREFIX EXAMPLE
+
+percentagePrefix: 'Mon',
+showPrefixBackground: false,
+showPrefixBorder: false,
+prefixWidth: null,
+prefixHeight: null,
+prefixPadding: EdgeInsets.zero,
+
+PREFIX BOX EXAMPLE
+
+percentagePrefix: 'Mon',
+showPrefixBackground: true,
+prefixBackgroundColor: Colors.white,
+showPrefixBorder: true,
+prefixBorderColor: Colors.deepPurple,
+prefixBorderWidth: 1,
+prefixBorderRadius: 20,
+prefixPadding: EdgeInsets.symmetric(
+  horizontal: 15,
+  vertical: 8,
+),
+
+DYNAMIC PERCENTAGE
+
+PercentageIndicator(
+  percentage: currentPercentage,
+)
+
+When currentPercentage changes, the widget animates to the new value.
+
+MAIN PARAMETERS
+
+percentage - Percentage value
+direction - Horizontal or vertical indicator
+fillDirection - Fill movement direction
+width - Indicator width
+height - Indicator height
+fillColor - Filled area color
+trackColor - Empty area color
+showUnfilledStripes - Show stripes in empty area
+stripeColor - Empty stripe color
+stripeOpacity - Empty stripe opacity
+stripeWidth - Stripe thickness
+stripeSpacing - Gap between stripes
+showFilledStripes - Show stripes in filled area
+showBorder - Show outer border
+borderColor - Outer border color
+borderWidth - Outer border width
+borderRadius - Entire indicator radius
+fillBorderRadius - Fixed fill-side radius
+fillEndRadius - Moving fill-edge radius
+showPercentage - Show/hide percentage value
+percentagePosition - Position of text
+percentageSuffix - Text after percentage
+percentagePrefix - Prefix text
+prefixWidth - Prefix box width
+prefixHeight - Prefix box height
+showPrefixBackground - Prefix background ON/OFF
+prefixBackgroundColor - Prefix background color
+showPrefixBorder - Prefix border ON/OFF
+prefixBorderColor - Prefix border color
+prefixBorderWidth - Prefix border width
+prefixBorderRadius - Prefix border radius
+prefixPadding - Padding inside prefix
+prefixSpacing - Gap from prefix to percentage
+prefixFontSize - Prefix font size
+prefixColor - Prefix text color
+prefixFontWeight - Prefix font weight
+animationDuration - Animation duration
+animationCurve - Animation style
